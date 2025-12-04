@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Flowers 🌸</title>
+<link rel="stylesheet" href="styles.css">
+<style>
+.flower-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 30px;
+    margin-top: 30px;
+}
+
+.flower-card {
+    width: 300px;
+    background: #ffe3f1;
+    border-radius: 25px;
+    box-shadow: 0 6px 15px rgba(255, 105, 180, 0.3);
+    overflow: hidden;
+    text-align: center;
+    padding: 20px;
+    transition: transform 0.3s ease;
+}
+
+.flower-card img {
+    width: 100%;
+    border-radius: 15px;
+    margin-bottom: 15px;
+}
+
+.flower-card:hover {
+    transform: scale(1.05);
+}
+</style>
+</head>
+<body>
+<div class="container fade-in">
+    <button class="back-btn" onclick="goBack()">← Back</button>
+    <h1>About the Lily 🌸</h1>
+    <div class="flower-container">
+        <div class="flower-card">
+            <img src="lily.jpg" alt="Lily Flower">
+            <p>The lily flower represents purity, love, and commitment. Just like our love, it grows beautifully and gracefully every day.</p>
+        </div>
+        <div class="flower-card">
+            <img src="lily2.webp" alt="Lily Flower">
+            <p>Lilies remind me of mao ang una nimoo gustoo na flowers gusto nimo ihatag nako saimoo 💖</p>
+        </div>
+        <div class="flower-card">
+            <p>this flower is the first flower na gihatag nako sa imo and naremind ko sa first nato ever kita since 6 yrs :P 🌸</p>
+        </div>
+    </div>
+</div>
+<script>
+function goBack() {
+    window.location.href = 'surprise.html'; // main page
+}
+</script>
+</body>
+</html>
