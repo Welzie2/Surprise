@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Surprise 💖</title>
+<link rel="stylesheet" href="styles.css">
+<style>
+/* Floating Hearts */
+.hearts-bg {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none; /* clicks pass through */
+    overflow: hidden;
+    z-index: 0;
+}
+
+.floating-heart {
+    position: absolute;
+    bottom: -50px;
+    color: #ff69b4;
+    opacity: 0.8;
+    font-size: 20px;
+    animation: floatUp linear forwards;
+}
+
+@keyframes floatUp {
+    0% {
+        transform: translateY(0) rotate(0deg);
+        opacity: 1;
+    }
+    50% {
+        transform: translateY(-150px) rotate(20deg);
+        opacity: 0.9;
+    }
+    100% {
+        transform: translateY(-600px) rotate(45deg);
+        opacity: 0;
+    }
+}
+</style>
+</head>
+<body>
+
+<!-- Floating Hearts Background -->
+<div class="hearts-bg"></div>
+
+<!-- Main Container -->
+<div class="container fade-in">
+    <button class="back-btn" onclick="goBack()">← Back</button>
+
+    <h1>About Us 💖</h1>
+    <div class="heart">💖</div>
+    <div class="sparkles">✨ Our Little Love Story ✨</div>
+    <div class="divider"></div>
+    <p>This is our little space on the internet, a simple page I made for Juraii only.<br>
+    We laugh, we grow, we learn, and every day feels better because we have each other.</p>
+    <p>No matter where life takes us, one thing stays the same: <br> we choose each other, always.</p>
+
+    <!-- Surprise Menu -->
+    <div class="surprise-menu fade-in">
+        <h2 class="menu-title">For my Loveey 💖</h2>
+        <div class="menu-buttons">
+            <button class="menu-btn" onclick="window.location.href='photos.html'">
+                <img src="camera.png" alt="Photos" />
+            </button>
+            <button class="menu-btn" onclick="window.location.href='letters.html'">
+                <img src="letter.png" alt="Letters" />
+            </button>
+            <button class="menu-btn" onclick="window.location.href='flowers.html'">
+                <img src="flower.jpg" alt="Flowers" />
+            </button>
+        </div>
+    </div>
+</div>
+
+<script>
+// Back button goes to index
+function goBack() {
+    window.location.href = 'index.html';
+}
+
+// Optional fade-in animation
+window.onload = function() {
+    document.querySelectorAll('.fade-in').forEach((el, i) => {
+        el.style.animationDelay = (i * 0.2) + 's';
+        el.classList.add('fade-in');
+    });
+
+    // Create floating hearts continuously
+    const heartsBg = document.querySelector('.hearts-bg');
+
+    function createHeart() {
+        const heart = document.createElement('div');
+        heart.classList.add('floating-heart');
+        heart.textContent = '💖'; // heart symbol
+        heart.style.left = Math.random() * 100 + 'vw';
+        heart.style.fontSize = (20 + Math.random() * 30) + 'px';
+        heart.style.animationDuration = (4 + Math.random() * 3) + 's';
+        heartsBg.appendChild(heart);
+
+        // Remove heart after animation ends
+        heart.addEventListener('animationend', () => {
+            heart.remove();
+        });
+    }
+
+    // Generate a heart every 400ms
+    setInterval(createHeart, 400);
+}
+</script>
+</body>
+</html>
